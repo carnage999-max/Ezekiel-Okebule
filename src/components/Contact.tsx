@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="p-5 sm:p-8 lg:p-16">
+    <section id="contact" className="p-5 sm:p-8 lg:p-16 print:hidden">
       <div className="max-w-4xl mx-auto">
         <Reveal>
           <h2 className="text-2xl font-semibold">Contact</h2>

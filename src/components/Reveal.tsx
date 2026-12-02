@@ -55,7 +55,7 @@ export default function Reveal({
       ref={ref as never}
       className={`transition-all duration-700 ease-out will-change-transform ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      } ${className}`}
+      } print:opacity-100 print:translate-none print:will-change-auto print:transition-none ${className}`}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
     >
       {children}

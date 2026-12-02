@@ -45,7 +45,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-6 text-sm text-muted">
+          <div className="mt-6 text-sm text-muted print:hidden">
             <TypedPhrases />
           </div>
         </div>

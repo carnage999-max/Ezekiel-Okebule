@@ -152,12 +152,12 @@ export const projects: Project[] = [
     name: "Bonfides",
     role: "Founder & Software Engineer",
     dates: "2026 – Present",
-    tech: ["Django REST Framework", "Next.js"],
+    tech: ["Django REST Framework", "Next.js", "Oracle Cloud"],
     description:
-      "API-first document execution and electronic signature platform. Designing document workflows, authentication, signing infrastructure, and developer-facing API integrations — architected for document security, auditability, and automation.",
+      "API-first document execution and electronic signature platform, live in production and hosted on Oracle Cloud. Built document workflows, authentication, signing infrastructure, and developer-facing API integrations — architected for document security, auditability, and automation.",
     featured: true,
-    live: false,
-    links: [],
+    live: true,
+    links: [{ label: "Web", href: "https://bonfides.com", kind: "web" }],
   },
   {
     id: "liberty-social",

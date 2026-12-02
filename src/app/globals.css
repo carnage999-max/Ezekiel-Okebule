@@ -61,3 +61,35 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Print / save-as-PDF: keep the dark theme (browsers drop backgrounds by
+   default), and stop fixed/sticky chrome from repeating on every page. */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    background: var(--background);
+  }
+  /* Keep individual cards whole, but let sections flow across pages —
+     avoiding breaks on whole sections leaves large blank gaps. */
+  article, [class*="ring-1"] {
+    break-inside: avoid;
+  }
+  h2, h3,
+  div:has(> h2) {
+    break-after: avoid;
+  }
+  div:has(> h2) {
+    break-inside: avoid;
+  }
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
