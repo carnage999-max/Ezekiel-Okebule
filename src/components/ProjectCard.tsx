@@ -19,7 +19,9 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       className={`group p-5 rounded-xl bg-surface/50 ring-1 transition-all duration-200 hover:-translate-y-1 ${
-        project.featured ? "md:col-span-2 ring-accent/35 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]" : "ring-border"
+        project.featured
+          ? "md:col-span-2 ring-accent/35 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] print:ring-0 print:border print:border-accent/35"
+          : "ring-border print:ring-0 print:border print:border-border"
       }`}
     >
       <div className="flex items-start justify-between gap-4 flex-wrap">

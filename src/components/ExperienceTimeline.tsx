@@ -13,6 +13,31 @@ export default function ExperienceTimeline() {
 
   return (
     <div>
+      {/* Print: every role in full, newest first. The interactive timeline
+          below only reveals one role's detail at a time, which would lose
+          most of the experience on paper. */}
+      <div className="hidden print:block">
+        <h3 className="text-lg font-semibold mb-3">Experience</h3>
+        <div className="space-y-4">
+          {[...experience].reverse().map((job) => (
+            <div key={job.id} className="break-inside-avoid rounded-xl border border-border bg-surface p-4">
+              <h4 className="font-semibold">
+                {job.role} <span className="text-muted font-normal">— {job.company}</span>
+              </h4>
+              <div className="text-sm text-muted font-mono mt-0.5">
+                {job.dateFull} · {job.place}
+              </div>
+              <ul className="mt-2 text-sm text-foreground/85 list-disc list-inside space-y-1">
+                {job.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="print:hidden">
       <div className="flex items-baseline justify-between gap-4 flex-wrap mb-2">
         <h3 className="text-lg font-semibold">Experience</h3>
         <span className="text-[0.68rem] sm:text-xs font-mono text-subtle">
@@ -84,6 +109,7 @@ export default function ExperienceTimeline() {
             <li key={i}>{b}</li>
           ))}
         </ul>
+      </div>
       </div>
     </div>
   );
