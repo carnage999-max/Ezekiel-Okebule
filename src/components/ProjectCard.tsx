@@ -1,4 +1,4 @@
-import { FaGlobe, FaAppStoreIos, FaGooglePlay, FaGithub, FaCircle, FaDownload } from "react-icons/fa6";
+import { FaGlobe, FaAppStoreIos, FaGooglePlay, FaGithub, FaDownload } from "react-icons/fa6";
 import type { Project } from "@/data/resume";
 
 const LINK_ICON = {
@@ -28,11 +28,6 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold text-lg">{project.name}</h3>
-            {project.live && (
-              <span className="inline-flex items-center gap-1.5 text-[0.65rem] font-semibold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
-                <FaCircle className="text-[5px] animate-pulse" /> Live
-              </span>
-            )}
             {project.metric && (
               <span className="inline-flex items-center gap-1.5 text-[0.65rem] font-semibold px-2.5 py-1 rounded-full bg-surface-raised text-foreground/70 border border-border">
                 <FaDownload className="text-[9px]" /> {project.metric}
