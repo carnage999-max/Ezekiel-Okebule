@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/data/resume";
 
 export default function Footer() {
@@ -7,12 +8,12 @@ export default function Footer() {
       <span aria-hidden className="mx-2">
         ·
       </span>
-      <a
-        href={profile.retroUrl}
+      <Link
+        href="/past"
         className="underline decoration-dotted underline-offset-4 hover:text-accent transition-colors"
       >
-        See the 1999 version
-      </a>
+        Go to the past
+      </Link>
     </footer>
   );
 }
