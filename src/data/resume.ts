@@ -13,6 +13,7 @@ export const profile = {
   phone: "+2349159167551",
   phoneDisplay: "+234 9159167551",
   domain: "ezekielokebule.com",
+  retroUrl: "https://retro.ezekielokebule.com",
   github: "https://github.com/carnage999-max",
   linkedin: "https://linkedin.com/in/ezekiel-okebule",
   x: "https://X.com/Ezekiel11011",
