@@ -1,0 +1,112 @@
+/* The /past page. Everything animates in whole-pixel steps (steps()/step-end
+   and integer translations) so motion stays on the chunky pixel grid. */
+
+.tm-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #07031a;
+  overflow: hidden;
+}
+
+.tm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* the scene is drawn past the 160x90 box on purpose */
+  shape-rendering: crispEdges;
+}
+
+/* ---- frame-by-frame sprites: only one frame of a set is visible at a time ---- */
+.tm-frame {
+  visibility: hidden;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+  animation-duration: var(--d, 0.6s);
+  animation-delay: var(--o, 0s);
+}
+.tm-n2 { animation-name: tm-show2; }
+.tm-n3 { animation-name: tm-show3; }
+.tm-n8 { animation-name: tm-show8; }
+
+@keyframes tm-show2 { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes tm-show3 { 0% { visibility: visible; } 33.334% { visibility: hidden; } }
+@keyframes tm-show8 { 0% { visibility: visible; } 12.5% { visibility: hidden; } }
+
+/* ---- the machine bobbing, one pixel at a time ---- */
+.tm-bob { animation: tm-bob 0.9s step-end infinite; }
+@keyframes tm-bob {
+  0%   { transform: translateY(0px); }
+  25%  { transform: translateY(1px); }
+  50%  { transform: translateY(0px); }
+  75%  { transform: translateY(-1px); }
+}
+
+/* ---- speed lines scroll left in 10-pixel steps; the pattern repeats every 80 ---- */
+.tm-streak { animation: tm-streak 0.4s steps(8) infinite; }
+@keyframes tm-streak {
+  from { transform: translateX(0px); }
+  to   { transform: translateX(-80px); }
+}
+
+/* ---- twinkling stars ---- */
+.tm-tw {
+  animation: tm-twinkle var(--d, 2s) step-end infinite;
+  animation-delay: var(--o, 0s);
+}
+@keyframes tm-twinkle {
+  0%  { visibility: visible; }
+  85% { visibility: hidden; }
+  95% { visibility: visible; }
+}
+
+/* ---- tunnel: a palette cycle that flows outward. Colours are close in
+   brightness and change about five times a second, on purpose: nothing here
+   should strobe. ---- */
+.tm-ring {
+  animation: tm-cycle 1.2s step-end infinite;
+  animation-delay: var(--o, 0s);
+}
+@keyframes tm-cycle {
+  0%      { stroke: #3a1d8f; }
+  16.667% { stroke: #5b21b6; }
+  33.333% { stroke: #7c2bd9; }
+  50%     { stroke: #a12ad0; }
+  66.667% { stroke: #c026a3; }
+  83.333% { stroke: #5b3df0; }
+}
+
+/* ---- skip link ---- */
+.tm-skip {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 6px 10px;
+  font: 12px/1 ui-monospace, Menlo, Consolas, monospace;
+  color: #ffffff;
+  background: rgba(7, 3, 26, 0.7);
+  border: 2px solid #ffffff;
+  text-decoration: none;
+}
+.tm-skip:hover,
+.tm-skip:focus-visible {
+  background: #ffffff;
+  color: #07031a;
+  outline: none;
+}
+
+.tm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Reduced motion: hold a single still frame. The redirect still happens
+   because the person clicked a link to get here. */
+@media (prefers-reduced-motion: reduce) {
+  .tm-frame, .tm-bob, .tm-streak, .tm-tw, .tm-ring { animation: none; }
+  .tm-first { visibility: visible; }
+}
